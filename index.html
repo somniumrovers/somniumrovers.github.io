@@ -4,55 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Somnium Rovers</title>
+<meta name="description" content="Somnium: rovers designed, printed and wired by Josh Leyva. BB-S, BB-2 Night Skye, and Noctis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;1,300&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');window.__ok=false;setTimeout(()=>{if(!window.__ok)document.documentElement.classList.remove('js')},3000)</script>
 <style>
-/* VOICE: SpaceX-chic engineering studio. Quiet, exact, confident. Numbers over adjectives.
-   IDEA: each rover page is an engineering drawing sheet: orthographic views, dimensions, a title block.
-   PICTURE: white line schematics (side + top view) on black, drawn to scale in mm. No renders, no fake photos.
+/* VOICE: SpaceX-chic engineering studio with a sci-fi soul. Quiet, exact; lore told plainly.
+   IDEA: Kepler's Somnium (1634), a dream of travelling to the Moon. Each rover is one step of that dream, read top to bottom as you scroll.
+   PICTURE: a line-drawn Moon (Levania) and Earth (Volva) over stars; then each rover as an engineering drawing that draws itself in.
    COLOUR and TYPE: black, white, greys only, like white PETG under studio light. Barlow Semi Condensed caps + Barlow.
-   LAYOUT: thin nav with tabs; huge title; drawing sheet; stat strip; long calm sections separated by hairlines. */
+   LAYOUT: one long scroll. Dream → BB-S → BB-2 → Rover 03 (unnamed) → Noctis, the legend → about. */
 :root{color-scheme:dark;--bg:#000;--bg2:#0b0b0c;--card:#121214;--ink:#fff;--mute:#9b9ba1;--dim:#6b6b72;--line:#26262a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.cap{font-family:"Barlow Semi Condensed",Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;line-height:1.05;margin:0;font-weight:600;text-wrap:balance}
 h2{font-size:clamp(28px,4vw,42px)}h3{font-size:18px;letter-spacing:.08em}
 p{margin:0 0 1em;max-width:66ch}a{color:var(--ink)}b,strong{font-weight:500}
-a:focus-visible{outline:1px solid #fff;outline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:1px solid #fff;outline-offset:4px}
 .band{padding:clamp(48px,7vw,104px) max(5vw,16px);border-top:1px solid var(--line)}.wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--mute)}.kick{color:var(--mute);font:500 13px "Barlow Semi Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
-.scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.js .rv{opacity:0;transform:translateY(48px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.from-l{transform:translateX(-80px)}.js .rv.from-r{transform:translateX(80px)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);min-height:64px;flex-wrap:wrap}
-.brand{font:600 22px "Barlow Semi Condensed",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#fff;text-decoration:none;flex:none}
-.tabs{display:flex;gap:4px;margin-left:auto}
-.tabs a{color:var(--mute);text-decoration:none;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font:500 14px "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid transparent;white-space:nowrap}
-.tabs a:hover{color:#fff}.tabs a[aria-current=page]{color:#fff;border-bottom-color:#fff}
-.tabs small{font-size:11px;color:var(--dim);letter-spacing:.1em}
-@media(max-width:560px){.nav .wrap{gap:0;padding-block:6px}.tabs{margin-left:-14px;width:calc(100% + 14px)}.tabs small{display:none}}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,16px);height:60px;background:linear-gradient(#000c,#0000);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.topbar.solid{background:rgba(0,0,0,.9);backdrop-filter:blur(8px);border-bottom-color:var(--line)}
+.brand{font:600 20px "Barlow Semi Condensed",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#fff;text-decoration:none}
+.jump{display:flex;gap:4px}.jump a{color:var(--mute);text-decoration:none;font:500 12px "Barlow Semi Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:12px 8px}
+.jump a:hover,.jump a.on{color:#fff}
+.prog{position:fixed;top:0;left:0;height:1px;background:#fff;width:0;z-index:6}
+@media(max-width:600px){.jump{display:none}}
 </style>
-<nav class="nav" aria-label="Projects"><div class="wrap">
-  <a class="brand" href="#night-skye">Somnium</a>
-  <div class="tabs">
-    <a href="#bozobot" data-v="bozobot">BB-S <small>Complete</small></a>
-    <a href="#night-skye" data-v="night-skye">Night Skye <small>In progress</small></a>
-  </div>
-</div></nav>
+<div class="prog" id="prog"></div>
+<header class="topbar"><a class="brand" href="#top">Somnium</a>
+  <nav class="jump" aria-label="Rovers"><a href="#bb-s">BB-S</a><a href="#bb-2">BB-2</a><a href="#noctis">Noctis</a></nav>
+</header>
 
 <style>
-.top{padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(28px,4vw,48px)}
-.top h1{font-size:clamp(52px,10vw,128px);letter-spacing:.04em;font-weight:600}
-.top .sub{color:#cfcfd4;font-size:clamp(18px,2vw,21px);margin:18px 0 0;max-width:46ch}
-.sheet{margin:0 max(5vw,16px);max-width:1240px;border:1px solid #3a3a40;position:relative}
+.dream{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:96px max(5vw,16px) 64px}
+.dream canvas{position:absolute;inset:0;width:100%;height:100%}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky svg{position:absolute;overflow:visible}
+.moon{width:min(78vw,760px);right:-12vw;bottom:-34vw}
+@media(min-width:1100px){.moon{bottom:-300px}}
+.earth{width:clamp(56px,7vw,92px);left:12vw;top:18vh}
+.dq{position:relative;max-width:900px;text-align:center}
+.dq .kick{margin-bottom:26px}
+.dq blockquote{margin:0;font:300 italic clamp(24px,3.6vw,40px)/1.3 Barlow,sans-serif;color:#fff;text-wrap:balance}
+.dq cite{display:block;margin-top:18px;color:var(--mute);font:500 13px "Barlow Semi Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;font-style:normal}
+.dq h1{font-size:clamp(56px,12vw,150px);letter-spacing:.22em;margin:56px 0 0;padding-left:.22em}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--dim);font:500 11px "Barlow Semi Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.scroll-cue::after{content:"";display:block;width:1px;height:36px;background:linear-gradient(#fff,#0000);margin:10px auto 0;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.lore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.lore p{color:#cfcfd4}.lore .lede{color:var(--mute)}
+.names{list-style:none;margin:0;padding:0}
+.names li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.names li:last-child{border-bottom:1px solid var(--line)}
+.names b{font:600 16px "Barlow Semi Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.names span{color:var(--mute);font-size:16px}
+@media(max-width:760px){.lore{grid-template-columns:1fr}.names li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="dream" id="top">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="sky" aria-hidden="true">
+    <svg class="earth" viewBox="-50 -50 100 100" id="earth"><circle r="46" fill="#000" stroke="#fff" stroke-width="1.2"/><ellipse rx="46" ry="16" fill="none" stroke="#fff" stroke-width=".6" opacity=".5"/><ellipse rx="18" ry="46" fill="none" stroke="#fff" stroke-width=".6" opacity=".5"/><line x1="-46" x2="46" stroke="#fff" stroke-width=".6" opacity=".5"/></svg>
+    <svg class="moon" viewBox="-400 -400 800 800" id="moon"><circle r="390" fill="#050506" stroke="#fff" stroke-width="1.2"/><g fill="none" stroke="#fff" stroke-width="1" opacity=".45"><circle cx="-150" cy="-190" r="62"/><circle cx="-150" cy="-190" r="48" opacity=".5"/><circle cx="70" cy="-250" r="30"/><circle cx="-250" cy="-20" r="40"/><circle cx="40" cy="-90" r="88"/><circle cx="40" cy="-90" r="70" opacity=".5"/><circle cx="210" cy="-140" r="22"/><circle cx="-60" cy="60" r="26"/><circle cx="170" cy="40" r="54"/><circle cx="-210" cy="140" r="18"/><circle cx="290" cy="-30" r="14"/></g><g stroke="#fff" stroke-width=".5" opacity=".18" fill="none"><ellipse rx="390" ry="130"/><ellipse rx="130" ry="390"/></g></svg>
+  </div>
+  <div class="dq" id="dq">
+    <div class="kick">From the Somnium of Johannes Kepler, 1634</div>
+    <blockquote>“Fifty thousand German miles up, in the deep of the ether, lies the island of Levania.”</blockquote>
+    <cite>Our translation from the Latin</cite>
+    <h1>Somnium</h1>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<section class="band" style="border-top:0"><div class="wrap lore">
+  <div class="rv">
+    <div class="kick">The dream</div>
+    <h2>Before anyone could leave the Earth, Kepler dreamed his way to the Moon.</h2>
+    <p class="lede" style="margin-top:22px">Somnium, Latin for “the dream,” is one of the first works of science fiction. A young Icelander named Duracotus learns from his mother, Fiolxhilde, how to call on a spirit who knows the way to Levania, the Moon. Travellers cross in the shadow of an eclipse. What they find is a world of two-week days and freezing two-week nights, with the Earth, which Kepler calls Volva, hanging still in its sky.</p>
+  </div>
+  <div class="rv">
+    <p>Kepler couldn't build the ship. He could only describe, carefully and honestly, what another world would ask of anyone who went there: the cold, the dark, the ground.</p>
+    <p>Somnium is where I build the ships. Small rovers, printed in white PETG and wired by hand, each one a step further from the desk and toward the kind of ground Kepler imagined.</p>
+    <ul class="names" style="margin-top:28px">
+      <li><b>Somnium</b><span>The dream. The lab, and every rover in it.</span></li>
+      <li><b>Night Skye</b><span>BB-2’s mission: survive one night alone outside.</span></li>
+      <li><b>Noctis</b><span>Latin for “of the night.” Also a maze of canyons on Mars.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.top{padding:clamp(56px,8vw,120px) max(5vw,16px) clamp(28px,4vw,48px)}
+.top h1{font-size:clamp(56px,11vw,140px);letter-spacing:.04em;font-weight:600}
+.top .alias{display:block;margin-top:10px;font:500 clamp(16px,2vw,20px) "Barlow Semi Condensed",sans-serif;letter-spacing:.2em;color:var(--mute)}
+.top .sub{color:#cfcfd4;font-size:clamp(18px,2vw,21px);margin:18px 0 0;max-width:48ch}
+.sheet{margin:0 max(5vw,16px);max-width:1240px;border:1px solid #3a3a40;position:relative;background:#000}
 @media(min-width:1340px){.sheet{margin-inline:auto}}
 .sheet::before,.sheet::after{content:"";position:absolute;width:14px;height:14px;border:1px solid #fff}
 .sheet::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.sheet::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
@@ -66,274 +124,56 @@ a:focus-visible{outline:1px solid #fff;outline-offset:4px}
 .ln{fill:#000;stroke:#fff;stroke-width:1.4}.lt{fill:none;stroke:#fff;stroke-width:1}
 .hid{fill:none;stroke:#8a8a90;stroke-width:1;stroke-dasharray:5 4}.ctr{fill:none;stroke:#6b6b72;stroke-width:.9;stroke-dasharray:14 3 2 3}
 .dm{fill:none;stroke:#8a8a90;stroke-width:.9}.gnd{stroke:#5a5a60;stroke-width:1}
+.dw .anim{transition:stroke-dashoffset 2.2s cubic-bezier(.5,0,.2,1)}
+.dw text,.dw .dm,.dw .hid,.dw .ctr,.dw .gnd{transition:opacity 1s ease 1.4s}
+.dw.pre text,.dw.pre .dm,.dw.pre .hid,.dw.pre .ctr,.dw.pre .gnd{opacity:0}
 .tb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid #3a3a40}
 .tb div{padding:10px 12px;border-right:1px solid var(--line)}.tb div:last-child{border-right:0}
 .tb span{display:block;font:500 10.5px "Barlow Semi Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
 .tb b{font:500 14px "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.note{color:var(--dim);font-size:13px;padding:10px 18px 0;margin:0}
+.note{color:var(--dim);font-size:13px;padding:10px max(5vw,16px) 0;margin:0 auto;max-width:1240px}
 @media(max-width:900px){.views{grid-template-columns:1fr}.view-d{border-right:0;border-bottom:1px solid var(--line)}.tb{grid-template-columns:repeat(4,minmax(0,1fr))}.tb div:nth-child(4n){border-right:0}.tb div:nth-child(-n+4){border-bottom:1px solid var(--line)}}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1240px;margin:clamp(32px,5vw,64px) auto 0;padding:0 max(5vw,16px) clamp(40px,6vw,80px)}
 .stat{padding:4px 18px 0 0}
 .stat b{display:block;font:500 clamp(28px,3.6vw,44px)/1.05 "Barlow Semi Condensed",sans-serif;letter-spacing:.02em;white-space:nowrap}
 .stat span{display:block;margin-top:8px;color:var(--mute);font:500 12px "Barlow Semi Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.js .stat{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.stats.in .stat{opacity:1;transform:none}
+.stats.in .stat:nth-child(2){transition-delay:.1s}.stats.in .stat:nth-child(3){transition-delay:.2s}.stats.in .stat:nth-child(4){transition-delay:.3s}.stats.in .stat:nth-child(5){transition-delay:.4s}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}.stat:last-child{grid-column:1/-1}}
-</style>
-
-<div class="pv" id="v-night-skye">
-<header id="top">
-  <div class="top wrap">
-    <div class="kick">Somnium / Rover 02 / In progress</div>
-    <h1>Night Skye</h1>
-    <p class="sub">A skid-steer rover with a pan-tilt camera, built to spend at least one full night outside on its own.</p>
-  </div>
-  <figure class="sheet" style="margin-block:0">
-    <div class="views">
-      <div class="view-d">
-        <div class="cap">Side view</div>
-        <svg class="dw" viewBox="0 0 600 385" role="img" aria-labelledby="nsS">
-          <title id="nsS">Night Skye side view, dimensions in mm: wheelbase 195, body length 231, body height 80, 85 mm tires, pan-tilt camera head on the front of the lid, battery pack hidden inside</title>
-          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#c9c9ce" stroke-width="1.4"/></marker></defs>
-          <line class="gnd" x1="40" y1="300" x2="560" y2="300"/>
-          <rect class="ln" x="126.75" y="141" width="346.5" height="120" rx="5"/>
-          <line class="lt" x1="300" y1="141" x2="300" y2="261" opacity=".5"/>
-          <rect class="ln" x="126.75" y="132.75" width="346.5" height="8.25" rx="2"/>
-          <rect class="hid" x="216" y="223.5" width="168" height="30"/>
-          <text x="300" y="244" text-anchor="middle" font-size="11" opacity=".8">3S2P PACK</text>
-          <g class="ns-tire" data-x="154"></g><g class="ns-tire" data-x="446"></g>
-          <rect class="ln" x="387.5" y="78.75" width="81" height="54" rx="2"/>
-          <rect class="ln" x="396.5" y="63.75" width="63" height="15" rx="2"/>
-          <rect class="ln" x="400" y="58" width="55.5" height="5.75"/>
-          <rect class="ln" x="410" y="13" width="36" height="45" rx="2"/>
-          <rect class="ln" x="414" y="15" width="30" height="24" rx="2"/>
-          <rect class="ln" x="444" y="16" width="5" height="22"/><rect class="ln" x="449" y="21.5" width="8" height="11" rx="1"/>
-          <circle class="ln" cx="428" cy="27" r="3"/>
-          <line class="ctr" x1="428" y1="2" x2="428" y2="136"/>
-          <path class="dm" d="M410 27 H366"/><text x="360" y="31" text-anchor="end">PAN-TILT CAMERA</text>
-          <path class="dm" d="M190 133 V108"/><text x="190" y="100" text-anchor="middle">SOLAR-LOOK LID</text>
-          <path class="dm" d="M112 196 L80 160 H58"/><text x="54" y="152" text-anchor="start">Ø85 TPU</text>
-          <path class="dm" d="M154 306 V352 M446 306 V352 M126.75 266 V378 M473.25 266 V378 M478 141 H530 M478 261 H530"/>
-          <path class="dm" d="M154 345 H446" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="dimt" x="300" y="339" text-anchor="middle">195</text>
-          <path class="dm" d="M126.75 372 H473.25" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="dimt" x="300" y="366" text-anchor="middle">231</text>
-          <path class="dm" d="M522 141 V261" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="dimt" x="540" y="206" text-anchor="start">80</text>
-        </svg>
-      </div>
-      <div class="view-d">
-        <div class="cap">Top view</div>
-        <svg class="dw" viewBox="0 0 600 385" role="img" aria-labelledby="nsT">
-          <title id="nsT">Night Skye top view: body 155 mm wide, four tires outside the body, four motors hidden inside on the axle lines, camera head at the front-left corner, lid with a solar-cell grid</title>
-          <g transform="translate(0 -8)">
-          <rect class="ln" x="126.75" y="83.75" width="346.5" height="232.5" rx="5"/>
-          <g id="cells"></g>
-          <line class="ctr" x1="300" y1="70" x2="300" y2="330"/>
-          <g class="hidm"></g>
-          <g class="ns-top" data-x="154" data-y="39.5"></g><g class="ns-top" data-x="446" data-y="39.5"></g>
-          <g class="ns-top" data-x="154" data-y="360.5"></g><g class="ns-top" data-x="446" data-y="360.5"></g>
-          <rect class="ln" x="387.5" y="79.25" width="81" height="90" rx="2"/>
-          <circle class="ln" cx="428" cy="124.25" r="30"/><circle class="ln" cx="428" cy="124.25" r="20"/>
-          <rect class="ln" x="414" y="104" width="30" height="40.5" rx="2"/><rect class="ln" x="444" y="113" width="5" height="22.5"/><rect class="ln" x="449" y="118.75" width="8" height="11" rx="1"/>
-          <path class="dm" d="M120 83.75 H50 M120 316.25 H50"/>
-          <path class="dm" d="M60 83.75 V316.25" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="dimt" x="54" y="204" text-anchor="end">155</text>
-          <path class="dm" d="M520 200 H580" marker-end="url(#ar)"/><text x="550" y="190" text-anchor="middle">FRONT</text>
-          </g>
-        </svg>
-      </div>
-    </div>
-    <div class="tb">
-      <div><span>Project</span><b>Somnium</b></div><div><span>Part</span><b>Night Skye</b></div><div><span>Dwg no.</span><b>NS-001</b></div><div><span>Units</span><b>mm</b></div>
-      <div><span>Material</span><b>White PETG</b></div><div><span>Tires</span><b>TPU</b></div><div><span>Drawn</span><b>J. Leyva</b></div><div><span>Rev</span><b>Dec 5, 2026</b></div>
-    </div>
-  </figure>
-  <p class="note wrap" style="padding-inline:max(5vw,16px)">Schematic from the Night Skye CAD mock. Hidden lines show the motors and battery inside.</p>
-  <div class="stats">
-    <div class="stat"><b>~14 h</b><span>Winter night on battery</span></div>
-    <div class="stat"><b>155 × 231</b><span>Body, mm</span></div>
-    <div class="stat"><b>4 × 25D</b><span>Pololu 99:1 with encoders</span></div>
-    <div class="stat"><b>~53 Wh</b><span>Usable, 3S2P 18650</span></div>
-    <div class="stat"><b>±90°</b><span>Camera pan and tilt</span></div>
-  </div>
-</header>
-
-<style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .rows{list-style:none;margin:0;padding:0}
 .rows li{padding:20px 0;border-top:1px solid var(--line)}.rows li:last-child{border-bottom:1px solid var(--line)}
 .rows b{display:block;font:600 17px "Barlow Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
 .rows span{color:var(--mute)}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
-</style>
-<section class="band" id="mission"><div class="wrap two">
-  <div>
-    <div class="kick">Mission</div>
-    <h2>Drive out. Look around. Still be awake at sunrise.</h2>
-    <p class="lede" style="margin-top:22px">Night Skye follows Bozobot 2. It takes the steering-knuckle corner from that rover and turns it into a pan-tilt camera mount, then puts the camera on a simple four-motor skid-steer base. Driving is the easy part. The hard part is power: sitting outside through a full winter night with Wi-Fi and the camera alive, and enough left to drive in the morning.</p>
-  </div>
-  <ul class="rows">
-    <li><b>Skid steering</b><span>Four independently driven wheels, no steering linkage. Wheelbase shorter than the track, so it turns in place.</span></li>
-    <li><b>Camera head from a steering knuckle</b><span>Two 6704ZZ bearings carry the load; the MG90S servo only twists the hub.</span></li>
-    <li><b>One night outside, alone</b><span>A 3S2P pack sized for ~14 hours of dark plus about an hour of driving, with encoders and a power monitor to log the night.</span></li>
-  </ul>
-</div></section>
-
-<style>
-.tl{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line)}
-.tl li{position:relative;padding:22px 16px 0 0}
-.tl li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border:1px solid #fff;background:#000;transform:rotate(45deg)}
-.tl li.now::before{background:#fff}
-.tl .d{font:500 15px "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
-.tl .t{font:600 19px "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:6px 0}
-.tl .x{color:var(--mute);font-size:15px;line-height:1.5}
-.tag{display:inline-block;margin-top:10px;font:500 11px "Barlow Semi Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;border:1px solid #fff;padding:3px 8px}
-.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:56px}
-.notes h3{margin-bottom:10px}.notes p{color:var(--mute);font-size:16px;margin:0}
-@media(max-width:1000px){.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.notes{grid-template-columns:1fr}}
-@media(max-width:560px){.tl{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line);padding-left:18px;row-gap:22px}.tl li{padding:0}.tl li::before{top:6px;left:-22px}}
-</style>
-<section class="band" id="build" style="background:var(--bg2)"><div class="wrap">
-  <div class="kick">Build log</div>
-  <h2>Concept model by December 18</h2>
-  <p class="lede" style="margin-top:18px">First milestone: a full-size printed concept that looks finished. Real parts where I have them, printed dummies for the rest. 34 parts in Fusion, 33 STLs exported and oriented for a Bambu A1 mini (180 mm bed). Electronics come after.</p>
-  <ol class="tl">
-    <li class="now"><div class="d">Dec 4–6</div><div class="t">CAD + tires</div><div class="x">Mock checked, collisions cleared, print files exported. TPU tires printing.</div><span class="tag">Current</span></li>
-    <li><div class="d">Dec 7–11</div><div class="t">Big prints</div><div class="x">Body halves, hubs, mock motors, motor clamps.</div></li>
-    <li><div class="d">Dec 12–14</div><div class="t">Top half</div><div class="x">Lid halves, deck plate, posts, camera head.</div></li>
-    <li><div class="d">Dec 15–16</div><div class="t">Assembly</div><div class="x">Test fits, fix and reprint.</div></li>
-    <li><div class="d">Dec 17</div><div class="t">Finish</div><div class="x">Clean-up, LEDs, photos.</div></li>
-    <li><div class="d">Dec 18</div><div class="t">Done</div><div class="x">Buffer day.</div></li>
-  </ol>
-  <div class="notes">
-    <div><h3>Fits the printer</h3><p>The body splits at the middle with sliding joint lips and two M3 screws per side. The front half is the tightest print at 174.5 × 135.2 mm, about 5 mm to spare.</p></div>
-    <div><h3>Supports only where needed</h3><p>Every part was oriented by checking overhang on all six faces. Only the front lid needs supports, under its 120 mm tongue.</p></div>
-    <div><h3>Fixed in CAD, not on the printer</h3><p>Motor holes moved about 6 mm to the real axle line, a trough cut under each motor, old battery ribs removed. 38 bodies, no real collisions.</p></div>
-  </div>
-</div></section>
-
-<style>
-.spec{width:100%;border-collapse:collapse;margin-top:32px;font-size:16px}
+.photo{margin-top:40px;border:1px dashed #3a3a40;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.photo b{font:600 15px "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.photo span{color:var(--mute);font-size:15px}
+details.more{margin-top:28px;border-top:1px solid var(--line)}
+details.more>summary{cursor:pointer;list-style:none;padding:20px 0;display:flex;justify-content:space-between;align-items:center;font:600 15px "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;min-height:44px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";font-size:22px;font-weight:400}
+details.more[open]>summary::after{content:"–"}
+.spec{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:24px}
 .spec th,.spec td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .spec thead th{color:var(--dim);font:500 12px "Barlow Semi Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .spec td:first-child{font:600 15px "Barlow Semi Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .spec td:nth-child(2){font-weight:400;white-space:nowrap}.spec td:last-child{color:var(--mute)}
 @media(max-width:600px){.spec{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--dim);font:500 11px "Barlow Semi Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;padding-top:3px}}
+.divider{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,16px) 0;color:var(--dim);font:500 12px "Barlow Semi Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
 </style>
-<section class="band" id="specs"><div class="wrap">
-  <div class="kick">Specifications</div>
-  <h2>Sized around the wheels, the battery and the bed</h2>
-  <table class="spec stack">
-    <thead><tr><th>Item</th><th>Value</th><th>Reason</th></tr></thead>
-    <tbody>
-      <tr><td>Body</td><td>155 × 231 × 80 mm</td><td>Bozobot body shape, split in two so each half fits the 180 mm bed.</td></tr>
-      <tr><td>Wheels</td><td>Ø85 × 40 mm</td><td>Bozobot Hybrid Tire, 13 lugs, TPU on a PETG hub flipped so the motor face sits just behind the tire.</td></tr>
-      <tr><td>Wheelbase</td><td>195 mm</td><td>Tires sit about 10 mm past the body ends so they hit obstacles first.</td></tr>
-      <tr><td>Clearance</td><td>26 mm</td><td>Motors on the axle line. Pavement, dirt and short grass.</td></tr>
-      <tr><td>Motors</td><td>4 × Pololu 25D 99:1</td><td>12 V, 48 CPR encoders, 79 rpm. Turning in place needs about 11% of stall torque.</td></tr>
-      <tr><td>Speed</td><td>~0.35 m/s</td><td>Unloaded, with 85 mm wheels.</td></tr>
-      <tr><td>Shaft joint</td><td>Pololu 1081 hub</td><td>Retaining compound on the 4 mm D-shaft plus a set screw on the flat.</td></tr>
-      <tr><td>Control</td><td>ESP32 + Pi Zero W</td><td>ESP32 runs motors, encoders and servos. The Pi streams H.264 video over Wi-Fi.</td></tr>
-      <tr><td>Drivers</td><td>4 × DRV8871</td><td>One per motor.</td></tr>
-      <tr><td>Mass</td><td>2.5 kg design</td><td>Estimated ~2.1 kg, with margin.</td></tr>
-    </tbody>
-  </table>
-</div></section>
 
-<style>
-.pw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);margin-top:36px;align-items:start}
-.bars{display:grid;gap:20px}
-.bar .l{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:8px;color:#d6d6da}
-.bar .l b{font:500 16px "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;white-space:nowrap;color:#fff}
-.bar .track{height:4px;background:#1f1f23}
-.bar .fill{height:100%;background:#77777e}.bar.cap .fill{background:#fff}.bar.sun .fill{background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 10px)}
-.big{font:500 clamp(48px,6vw,72px)/1 "Barlow Semi Condensed",sans-serif}
-.pw .side p{color:var(--mute);font-size:16px}
-@media(max-width:760px){.pw{grid-template-columns:1fr}}
-</style>
-<section class="band" id="power" style="background:var(--bg2)"><div class="wrap">
-  <div class="kick">Power budget</div>
-  <h2>One night costs about a third of the pack</h2>
-  <div class="pw">
-    <div class="bars" id="bars"></div>
-    <div class="side">
-      <div class="big">53 Wh</div>
-      <p style="margin-top:14px">Usable from a 3S2P pack of six Samsung 25R cells, ~67 Wh total. A winter night at idle uses 15–17 Wh: a full night, about an hour of driving, and margin for cold.</p>
-      <p style="margin:0">The full design adds an 18 V Voltaic panel and an MPPT charger to refill by day. The concept model leaves solar out; the lid carries the look for now.</p>
-    </div>
-  </div>
-</div></section>
-
-<style>
-.plist{list-style:none;margin:0;padding:0;counter-reset:p}
-.plist li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 0;border-top:1px solid var(--line)}
-.plist li:last-child{border-bottom:1px solid var(--line)}
-.plist li::before{counter-increment:p;content:"0" counter(p);font:500 15px "Barlow Semi Condensed",sans-serif;color:var(--dim);letter-spacing:.1em;padding-top:2px}
-.plist b{display:block;font:600 16px "Barlow Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}.plist span{color:var(--mute);font-size:15px}
-.chk{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
-.chk span{border:1px solid #3a3a40;padding:6px 12px;font:500 12px "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d6d6da}
-</style>
-<section class="band" id="camera"><div class="wrap">
-  <div class="kick">Camera head</div>
-  <h2>A steering knuckle, turned on its back</h2>
-  <div class="two" style="margin-top:32px">
-    <div>
-      <p class="lede">On Bozobot 2 this bearing block steered a wheel. Here it points up and carries a Raspberry Pi camera. Two 6704ZZ bearings take every load, so the MG90S servos only twist. Five PETG parts, all printed without supports.</p>
-      <div class="chk"><span>±90° pan clear</span><span>±90° tilt clear</span><span>Lens on pan axis</span><span>No collisions</span></div>
-      <p class="lede">Camera cradle v2: the first one stood on two thin legs with ~240 mm² of overhang. The new one lies flat on a 3 mm back plate with 45° gussets and a teardrop screw hole, so it prints with no support at all.</p>
-    </div>
-    <ol class="plist">
-      <li><div><b>Pan housing</b><span>Holds the pan servo, 4 M3 holes to mount on the rover, open bottom for wires.</span></div></li>
-      <li><div><b>Bearing cap</b><span>Two 6704ZZ pockets with a 2 mm lip between them.</span></div></li>
-      <li><div><b>Pan hub</b><span>Servo horn pocket underneath; tube 0.1 mm short so the plate preloads the bearings.</span></div></li>
-      <li><div><b>Tilt bracket</b><span>U-bracket with the tilt servo on one upright and an M3 pivot on the other.</span></div></li>
-      <li><div><b>Camera cradle v2</b><span>Camera Module v2 on four M2 standoffs; tilt axis 24.6 mm above the cap.</span></div></li>
-    </ol>
-  </div>
-</div></section>
-
-<style>
-.parts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:32px}
-.parts h3{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid #fff;margin-bottom:6px}
-.parts h3 small{font:500 12px "Barlow Semi Condensed",sans-serif;color:var(--mute);letter-spacing:.14em}
-.parts ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
-.parts li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:#d6d6da}
-@media(max-width:760px){.parts{grid-template-columns:1fr}}@media(max-width:420px){.parts ul{columns:1}}
-</style>
-<section class="band" id="parts" style="background:var(--bg2)"><div class="wrap">
-  <div class="kick">Parts</div>
-  <h2>On the bench, and next</h2>
-  <p class="lede" style="margin-top:18px">The <a href="https://claude.ai/artifact/TuVkZuXGWLwJzr7fQG4h56">3D parts viewer</a> shows every bought part placed where it goes inside a see-through shell, with an explode slider and a have/buy view.</p>
-  <div class="parts">
-    <div><h3>Have <small id="hn"></small></h3><ul id="have"></ul></div>
-    <div><h3>To buy <small id="nn"></small></h3><ul id="need"></ul></div>
-  </div>
-</div></section>
-
-<style>
-.open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);margin-top:28px}
-.open div{padding:20px 0;border-top:1px solid var(--line)}
-.open b{display:block;font:600 16px "Barlow Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
-.open span{color:var(--mute);font-size:15px}
-@media(max-width:900px){.open{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:560px){.open{grid-template-columns:1fr}}
-</style>
-<section class="band"><div class="wrap">
-  <div class="kick">Open questions</div>
-  <h2>Still deciding</h2>
-  <div class="open">
-    <div><b>Night vision</b><span>NoIR camera with IR LEDs in the body tubes, or time-of-flight sensors in some of them.</span></div>
-    <div><b>Sleep or stay awake</b><span>Pi on a wake-up schedule overnight, or on and streaming.</span></div>
-    <div><b>Weather sealing</b><span>Lid gasket, cable glands, shaft seals, a hood for the tilt servo.</span></div>
-    <div><b>Camera mount</b><span>Front strip, a short mast, or a raised panel. Lid holes still to add.</span></div>
-    <div><b>Ground clearance</b><span>26 mm handles short grass. Enough for where it spends the night?</span></div>
-    <div><b>Hub screw circle</b><span>Measure the Pololu 1081 holes (14.2 vs 12.7 mm) before printing hubs.</span></div>
-  </div>
-</div></section>
-</div>
-
-<div class="pv" id="v-bozobot" hidden>
+<!-- ===================== BB-S ===================== -->
+<article id="bb-s"><span id="bozobot"></span>
 <header>
-  <div class="top wrap">
+  <div class="top wrap rv">
     <div class="kick">Somnium / Rover 01 / Complete</div>
-    <h1>BB-S</h1>
-    <p class="sub">Bozobot Slim, BB-S for short. A small four-wheel skid-steer rover. A long, narrow white box with a 45° camera wedge up front and a black AA pack standing tall at the back.</p>
+    <h1>BB-S<span class="alias">Bozobot Slim</span></h1>
+    <p class="sub">The first one off the desk. A small four-wheel skid-steer rover: a long, narrow white box with a 45° camera wedge up front and a black AA pack standing tall at the back.</p>
   </div>
-  <figure class="sheet" style="margin-block:0">
+  <div class="rv from-l"><figure class="sheet" style="margin-block:0">
     <div class="views">
       <div class="view-d">
         <div class="cap">Side view</div>
@@ -391,8 +231,8 @@ a:focus-visible{outline:1px solid #fff;outline-offset:4px}
       <div><span>Project</span><b>Somnium</b></div><div><span>Part</span><b>BB-S</b></div><div><span>Dwg no.</span><b>BB-S-01</b></div><div><span>Units</span><b>mm</b></div>
       <div><span>Body</span><b>White PETG</b></div><div><span>Wheels</span><b>Black PETG</b></div><div><span>Drawn</span><b>J. Leyva</b></div><div><span>Status</span><b>Complete</b></div>
     </div>
-  </figure>
-  <p class="note wrap" style="padding-inline:max(5vw,16px)">Drawn to scale from the CAD files. Values marked ~ are estimated from photos until measured. Black parts are shaded.</p>
+  </figure></div>
+  <p class="note">Drawn to scale from the CAD files. Values marked ~ are estimated from photos until measured. Black parts are shaded.</p>
   <div class="stats">
     <div class="stat"><b>164 × 77</b><span>Body, mm</span></div>
     <div class="stat"><b>~123</b><span>Tall to pack top, mm</span></div>
@@ -401,24 +241,21 @@ a:focus-visible{outline:1px solid #fff;outline-offset:4px}
     <div class="stat"><b>10,000</b><span>mAh Anker power bank</span></div>
   </div>
 </header>
-
-<section class="band"><div class="wrap two">
-  <div>
-    <div class="kick">Layout</div>
-    <h2>Camera up front, power at the back</h2>
-    <p class="lede" style="margin-top:22px">Everything sits in one rounded open box with a flat lid that wraps over the top of the walls. The camera rides on a 45° wedge, tilted up and looking forward. The AA pack stands upright through the back of the lid and is the tallest point on the robot.</p>
+<section class="band"><div class="wrap">
+  <div class="two">
+    <div class="rv">
+      <div class="kick">Purpose</div>
+      <h2>Prove the basics: drive, see, think</h2>
+      <p class="lede" style="margin-top:22px">BB-S is where the Somnium recipe started: a printed white shell, a Raspberry Pi brain, a camera looking forward and four small motors. Everything sits in one rounded box with a flat lid that wraps over the walls, so it's quick to open and quick to change.</p>
+    </div>
+    <ul class="rows rv from-r">
+      <li><b>Front: camera wedge</b><span>Pi Camera on a 45° slope, 31 wide, about 27 above the lid. A separate part bolted on from underneath.</span></li>
+      <li><b>Middle: brain and power</b><span>Raspberry Pi 4B, Anker PowerCore Slim 10000 and a DRV8833 motor driver, all inside the shell.</span></li>
+      <li><b>Back: 4× AA pack</b><span>Stands upright 3 mm from the back end and pokes about 44 above the lid.</span></li>
+      <li><b>Sides: vents and wheels</b><span>Five vertical vent slots per side; four N20 motors with wheels tucked close to the body.</span></li>
+    </ul>
   </div>
-  <ul class="rows">
-    <li><b>Front: camera wedge</b><span>Pi Camera on a 45° slope, 31 wide, about 27 above the lid. A separate part bolted on from underneath.</span></li>
-    <li><b>Middle: brain and power</b><span>Raspberry Pi 4B, Anker PowerCore Slim 10000 and a DRV8833 motor driver, all inside the shell.</span></li>
-    <li><b>Back: 4× AA pack</b><span>Stands upright 3 mm from the back end and pokes about 44 above the lid.</span></li>
-    <li><b>Sides: vents and wheels</b><span>Five vertical vent slots per side; four N20 motors with wheels tucked close to the body.</span></li>
-  </ul>
-</div></section>
-
-<section class="band" style="background:var(--bg2)"><div class="wrap">
-  <div class="kick">Specifications</div>
-  <h2>BB-S, by the numbers</h2>
+  <details class="more rv"><summary>Full specifications</summary>
   <table class="spec stack">
     <thead><tr><th>Item</th><th>Value</th><th>Detail</th></tr></thead>
     <tbody>
@@ -432,45 +269,322 @@ a:focus-visible{outline:1px solid #fff;outline-offset:4px}
       <tr><td>Battery</td><td>4× AA pack</td><td>64.7 × 19.9 × 70, standing upright at the back.</td></tr>
       <tr><td>Vents</td><td>5 per side</td><td>Between 50 and 100 mm from the front, just below the skirt.</td></tr>
     </tbody>
-  </table>
+  </table></details>
+  <div class="photo rv"><b>Field photos</b><span>Real photos of BB-S will live here.</span></div>
 </div></section>
-</div>
+</article>
+
+<!-- ===================== BB-2 ===================== -->
+<article id="bb-2" style="border-top:1px solid var(--line)"><span id="night-skye"></span>
+<header>
+  <div class="top wrap rv">
+    <div class="kick">Somnium / Rover 02 / In progress</div>
+    <h1>BB-2<span class="alias">Bozobot 2 · Night Skye</span></h1>
+    <p class="sub">A skid-steer rover on lugged TPU tires, with a pan-tilt camera, built to spend at least one full night outside on its own.</p>
+  </div>
+  <div class="rv from-r"><figure class="sheet" style="margin-block:0">
+    <div class="views">
+      <div class="view-d">
+        <div class="cap">Side view</div>
+        <svg class="dw" viewBox="0 0 600 385" role="img" aria-labelledby="nsS">
+          <title id="nsS">Night Skye side view, dimensions in mm: wheelbase 195, body length 231, body height 80, 85 mm tires, pan-tilt camera head on the front of the lid, battery pack hidden inside</title>
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#c9c9ce" stroke-width="1.4"/></marker></defs>
+          <line class="gnd" x1="40" y1="300" x2="560" y2="300"/>
+          <rect class="ln" x="126.75" y="141" width="346.5" height="120" rx="5"/>
+          <line class="lt" x1="300" y1="141" x2="300" y2="261" opacity=".5"/>
+          <rect class="ln" x="126.75" y="132.75" width="346.5" height="8.25" rx="2"/>
+          <rect class="hid" x="216" y="223.5" width="168" height="30"/>
+          <text x="300" y="244" text-anchor="middle" font-size="11" opacity=".8">3S2P PACK</text>
+          <g class="ns-tire" data-x="154"></g><g class="ns-tire" data-x="446"></g>
+          <rect class="ln" x="387.5" y="78.75" width="81" height="54" rx="2"/>
+          <rect class="ln" x="396.5" y="63.75" width="63" height="15" rx="2"/>
+          <rect class="ln" x="400" y="58" width="55.5" height="5.75"/>
+          <rect class="ln" x="410" y="13" width="36" height="45" rx="2"/>
+          <rect class="ln" x="414" y="15" width="30" height="24" rx="2"/>
+          <rect class="ln" x="444" y="16" width="5" height="22"/><rect class="ln" x="449" y="21.5" width="8" height="11" rx="1"/>
+          <circle class="ln" cx="428" cy="27" r="3"/>
+          <line class="ctr" x1="428" y1="2" x2="428" y2="136"/>
+          <path class="dm" d="M410 27 H366"/><text x="360" y="31" text-anchor="end">PAN-TILT CAMERA</text>
+          <path class="dm" d="M190 133 V108"/><text x="190" y="100" text-anchor="middle">SOLAR-LOOK LID</text>
+          <path class="dm" d="M112 196 L80 160 H58"/><text x="54" y="152" text-anchor="start">Ø85 TPU</text>
+          <path class="dm" d="M154 306 V352 M446 306 V352 M126.75 266 V378 M473.25 266 V378 M478 141 H530 M478 261 H530"/>
+          <path class="dm" d="M154 345 H446" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="dimt" x="300" y="339" text-anchor="middle">195</text>
+          <path class="dm" d="M126.75 372 H473.25" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="dimt" x="300" y="366" text-anchor="middle">231</text>
+          <path class="dm" d="M522 141 V261" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="dimt" x="540" y="206" text-anchor="start">80</text>
+        </svg>
+      </div>
+      <div class="view-d">
+        <div class="cap">Top view</div>
+        <svg class="dw" viewBox="0 0 600 385" role="img" aria-labelledby="nsT">
+          <title id="nsT">Night Skye top view: body 155 mm wide, four tires outside the body, four motors hidden inside on the axle lines, camera head at the front-left corner, lid with a solar-cell grid</title>
+          <g transform="translate(0 -8)">
+          <rect class="ln" x="126.75" y="83.75" width="346.5" height="232.5" rx="5"/>
+          <g id="cells"></g>
+          <line class="ctr" x1="300" y1="70" x2="300" y2="330"/>
+          <g class="hidm"></g>
+          <g class="ns-top" data-x="154" data-y="39.5"></g><g class="ns-top" data-x="446" data-y="39.5"></g>
+          <g class="ns-top" data-x="154" data-y="360.5"></g><g class="ns-top" data-x="446" data-y="360.5"></g>
+          <rect class="ln" x="387.5" y="79.25" width="81" height="90" rx="2"/>
+          <circle class="ln" cx="428" cy="124.25" r="30"/><circle class="ln" cx="428" cy="124.25" r="20"/>
+          <rect class="ln" x="414" y="104" width="30" height="40.5" rx="2"/><rect class="ln" x="444" y="113" width="5" height="22.5"/><rect class="ln" x="449" y="118.75" width="8" height="11" rx="1"/>
+          <path class="dm" d="M120 83.75 H50 M120 316.25 H50"/>
+          <path class="dm" d="M60 83.75 V316.25" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="dimt" x="54" y="204" text-anchor="end">155</text>
+          <path class="dm" d="M520 200 H580" marker-end="url(#ar)"/><text x="550" y="190" text-anchor="middle">FRONT</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="tb">
+      <div><span>Project</span><b>Somnium</b></div><div><span>Part</span><b>BB-2 · Night Skye</b></div><div><span>Dwg no.</span><b>BB2-01</b></div><div><span>Units</span><b>mm</b></div>
+      <div><span>Material</span><b>White PETG</b></div><div><span>Tires</span><b>TPU</b></div><div><span>Drawn</span><b>J. Leyva</b></div><div><span>Rev</span><b>Dec 5, 2026</b></div>
+    </div>
+  </figure></div>
+  <p class="note">Schematic from the CAD mock. Hidden lines show the motors and battery inside.</p>
+  <div class="stats">
+    <div class="stat"><b>~14 h</b><span>Winter night on battery</span></div>
+    <div class="stat"><b>155 × 231</b><span>Body, mm</span></div>
+    <div class="stat"><b>4 × 25D</b><span>Pololu 99:1 with encoders</span></div>
+    <div class="stat"><b>~53 Wh</b><span>Usable, 3S2P 18650</span></div>
+    <div class="stat"><b>±90°</b><span>Camera pan and tilt</span></div>
+  </div>
+</header>
+<section class="band"><div class="wrap two">
+  <div class="rv">
+    <div class="kick">Mission: Night Skye</div>
+    <h2>Drive out. Look around. Still be awake at sunrise.</h2>
+    <p class="lede" style="margin-top:22px">Kepler's travellers had to survive the long Levanian night. BB-2's version is smaller: one winter night alone outside, with Wi-Fi and the camera alive and enough left in the pack to drive home in the morning. Driving is the easy part. The hard part is power.</p>
+  </div>
+  <ul class="rows rv from-r">
+    <li><b>Skid steering</b><span>Four independently driven wheels, no steering linkage. Wheelbase shorter than the track, so it turns in place.</span></li>
+    <li><b>Hybrid tires</b><span>Ø85 TPU tires with 13 lugs on a flipped PETG hub, built for dirt and short grass.</span></li>
+    <li><b>Camera head from a steering knuckle</b><span>BB-2 started with steered corners. The knuckle became the camera mount: two 6704ZZ bearings carry the load, the servo only turns.</span></li>
+    <li><b>One night outside</b><span>A 3S2P pack sized for ~14 hours of dark plus about an hour of driving, with encoders and a power monitor to log the night.</span></li>
+  </ul>
+</div></section>
 
 <style>
-.fleet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);margin-top:28px}
+.tl{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line)}
+.tl li{position:relative;padding:22px 16px 0 0}
+.tl li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border:1px solid #fff;background:#000;transform:rotate(45deg)}
+.tl li.now::before{background:#fff}
+.tl .d{font:500 15px "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.tl .t{font:600 19px "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:6px 0}
+.tl .x{color:var(--mute);font-size:15px;line-height:1.5}
+.tag{display:inline-block;margin-top:10px;font:500 11px "Barlow Semi Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;border:1px solid #fff;padding:3px 8px}
+@media(max-width:1000px){.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}}
+@media(max-width:560px){.tl{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line);padding-left:18px;row-gap:22px}.tl li{padding:0}.tl li::before{top:6px;left:-22px}}
+.bars{display:grid;gap:20px}
+.bar .l{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:8px;color:#d6d6da}
+.bar .l b{font:500 16px "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;white-space:nowrap;color:#fff}
+.bar .track{height:4px;background:#1f1f23}
+.bar .fill{height:100%;width:0;background:#77777e;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}.bar.cap .fill{background:#fff}.bar.sun .fill{background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 10px)}
+.big{font:500 clamp(48px,6vw,72px)/1 "Barlow Semi Condensed",sans-serif}
+.plist{list-style:none;margin:0;padding:0;counter-reset:p}
+.plist li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 0;border-top:1px solid var(--line)}
+.plist li:last-child{border-bottom:1px solid var(--line)}
+.plist li::before{counter-increment:p;content:"0" counter(p);font:500 15px "Barlow Semi Condensed",sans-serif;color:var(--dim);letter-spacing:.1em;padding-top:2px}
+.plist b{display:block;font:600 16px "Barlow Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}.plist span{color:var(--mute);font-size:15px}
+.chk{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.chk span{border:1px solid #3a3a40;padding:6px 12px;font:500 12px "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d6d6da}
+.parts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin:12px 0 28px}
+.parts h3{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid #fff;margin-bottom:6px}
+.parts h3 small{font:500 12px "Barlow Semi Condensed",sans-serif;color:var(--mute);letter-spacing:.14em}
+.parts ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.parts li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:#d6d6da}
+.open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);margin-bottom:28px}
+.open div{padding:20px 0;border-top:1px solid var(--line)}
+.open b{display:block;font:600 16px "Barlow Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.open span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.open{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.parts{grid-template-columns:1fr}}@media(max-width:560px){.open{grid-template-columns:1fr}}@media(max-width:420px){.parts ul{columns:1}}
+</style>
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <div class="rv">
+    <div class="kick">Build log</div>
+    <h2>Concept model by December 18</h2>
+    <p class="lede" style="margin-top:18px">First milestone: a full-size printed concept that looks finished. Real parts where I have them, printed dummies for the rest. 34 parts in Fusion, 33 STLs oriented for a Bambu A1 mini. Electronics come after.</p>
+  </div>
+  <ol class="tl rv">
+    <li class="now"><div class="d">Dec 4–6</div><div class="t">CAD + tires</div><div class="x">Mock checked, collisions cleared, print files exported. TPU tires printing.</div><span class="tag">Current</span></li>
+    <li><div class="d">Dec 7–11</div><div class="t">Big prints</div><div class="x">Body halves, hubs, mock motors, motor clamps.</div></li>
+    <li><div class="d">Dec 12–14</div><div class="t">Top half</div><div class="x">Lid halves, deck plate, posts, camera head.</div></li>
+    <li><div class="d">Dec 15–16</div><div class="t">Assembly</div><div class="x">Test fits, fix and reprint.</div></li>
+    <li><div class="d">Dec 17</div><div class="t">Finish</div><div class="x">Clean-up, LEDs, photos.</div></li>
+    <li><div class="d">Dec 18</div><div class="t">Done</div><div class="x">Buffer day.</div></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="two">
+    <div class="rv">
+      <div class="kick">Power budget</div>
+      <h2>One night costs about a third of the pack</h2>
+      <div class="big" style="margin-top:28px">53 Wh</div>
+      <p class="lede" style="margin-top:14px">Usable from a 3S2P pack of six Samsung 25R cells, ~67 Wh total. A winter night at idle uses 15–17 Wh: a full night, about an hour of driving, and margin for cold. The full design adds an 18 V panel and an MPPT charger to refill by day.</p>
+    </div>
+    <div class="bars rv" id="bars"></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <div class="kick rv">Camera head</div>
+  <h2 class="rv">A steering knuckle, turned on its back</h2>
+  <div class="two" style="margin-top:32px">
+    <div class="rv">
+      <p class="lede">BB-2 was first drawn with steered corners. That bearing block now points up and carries a Raspberry Pi camera. Two 6704ZZ bearings take every load, so the MG90S servos only twist. Five PETG parts, all printed without supports.</p>
+      <div class="chk"><span>±90° pan clear</span><span>±90° tilt clear</span><span>Lens on pan axis</span><span>No collisions</span></div>
+      <p class="lede">The camera cradle is on version 2: it lies flat on a 3 mm back plate with 45° gussets and a teardrop screw hole, so it prints with no support at all.</p>
+    </div>
+    <ol class="plist rv from-r">
+      <li><div><b>Pan housing</b><span>Holds the pan servo, 4 M3 holes to mount on the rover, open bottom for wires.</span></div></li>
+      <li><div><b>Bearing cap</b><span>Two 6704ZZ pockets with a 2 mm lip between them.</span></div></li>
+      <li><div><b>Pan hub</b><span>Servo horn pocket underneath; tube 0.1 mm short so the plate preloads the bearings.</span></div></li>
+      <li><div><b>Tilt bracket</b><span>U-bracket with the tilt servo on one upright and an M3 pivot on the other.</span></div></li>
+      <li><div><b>Camera cradle v2</b><span>Camera Module v2 on four M2 standoffs; tilt axis 24.6 mm above the cap.</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <details class="more rv" style="margin-top:0"><summary>Full specifications</summary>
+  <table class="spec stack">
+    <thead><tr><th>Item</th><th>Value</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>Body</td><td>155 × 231 × 80 mm</td><td>Split in two so each half fits the 180 mm print bed.</td></tr>
+      <tr><td>Wheels</td><td>Ø85 × 40 mm</td><td>Bozobot Hybrid Tire, 13 lugs, TPU on a PETG hub flipped so the motor face sits just behind the tire.</td></tr>
+      <tr><td>Wheelbase</td><td>195 mm</td><td>Tires sit about 10 mm past the body ends so they hit obstacles first.</td></tr>
+      <tr><td>Clearance</td><td>26 mm</td><td>Motors on the axle line. Pavement, dirt and short grass.</td></tr>
+      <tr><td>Motors</td><td>4 × Pololu 25D 99:1</td><td>12 V, 48 CPR encoders, 79 rpm. Turning in place needs about 11% of stall torque.</td></tr>
+      <tr><td>Speed</td><td>~0.35 m/s</td><td>Unloaded, with 85 mm wheels.</td></tr>
+      <tr><td>Control</td><td>ESP32 + Pi Zero W</td><td>ESP32 runs motors, encoders and servos. The Pi streams H.264 video over Wi-Fi.</td></tr>
+      <tr><td>Drivers</td><td>4 × DRV8871</td><td>One per motor.</td></tr>
+      <tr><td>Mass</td><td>2.5 kg design</td><td>Estimated ~2.1 kg, with margin.</td></tr>
+    </tbody>
+  </table></details>
+  <details class="more rv"><summary>Parts: on the bench and next</summary>
+  <p class="lede">The <a href="https://claude.ai/artifact/TuVkZuXGWLwJzr7fQG4h56">3D parts viewer</a> shows every bought part placed where it goes inside a see-through shell.</p>
+  <div class="parts">
+    <div><h3>Have <small id="hn"></small></h3><ul id="have"></ul></div>
+    <div><h3>To buy <small id="nn"></small></h3><ul id="need"></ul></div>
+  </div></details>
+  <details class="more rv"><summary>Open questions</summary>
+  <div class="open">
+    <div><b>Night vision</b><span>NoIR camera with IR LEDs in the body tubes, or time-of-flight sensors in some of them.</span></div>
+    <div><b>Sleep or stay awake</b><span>Pi on a wake-up schedule overnight, or on and streaming.</span></div>
+    <div><b>Weather sealing</b><span>Lid gasket, cable glands, shaft seals, a hood for the tilt servo.</span></div>
+    <div><b>Camera mount</b><span>Front strip, a short mast, or a raised panel. Lid holes still to add.</span></div>
+    <div><b>Ground clearance</b><span>26 mm handles short grass. Enough for where it spends the night?</span></div>
+    <div><b>Hub screw circle</b><span>Measure the Pololu 1081 holes (14.2 vs 12.7 mm) before printing hubs.</span></div>
+  </div></details>
+  <div class="photo rv"><b>Field photos</b><span>First photos of BB-2 after the concept build, December 18.</span></div>
+</div></section>
+</article>
+
+<div class="divider rv">Rover 03 · not yet named · still a dream</div>
+
+<!-- ===================== NOCTIS ===================== -->
+<style>
+.noctis{position:relative;overflow:hidden;border-top:0}
+.noctis .top h1{font-size:clamp(64px,14vw,180px);letter-spacing:.12em}
+.legend{font:300 italic clamp(20px,2.4vw,26px)/1.5 Barlow,sans-serif;color:#e6e6ea;max-width:34ch;margin:0}
+.ndraw{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.ndraw svg{display:block;width:100%;height:auto}
+.ndraw text{font-family:"Barlow Semi Condensed",sans-serif;font-size:13px;letter-spacing:.14em;fill:#9b9ba1}
+.wishes{counter-reset:w;list-style:none;margin:0;padding:0}
+.wishes li{display:grid;grid-template-columns:3.2em minmax(0,1fr);padding:20px 0;border-top:1px solid var(--line)}
+.wishes li:last-child{border-bottom:1px solid var(--line)}
+.wishes li::before{counter-increment:w;content:"I" ;font:500 15px "Barlow Semi Condensed",sans-serif;color:var(--dim);letter-spacing:.1em}
+.wishes li:nth-child(2)::before{content:"II"}.wishes li:nth-child(3)::before{content:"III"}.wishes li:nth-child(4)::before{content:"IV"}
+.wishes b{display:block;font:600 17px "Barlow Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.wishes span{color:var(--mute)}
+</style>
+<article id="noctis" class="noctis">
+  <div class="top wrap rv">
+    <div class="kick">Somnium / The legend</div>
+    <h1>Noctis</h1>
+    <p class="legend" style="margin-top:24px">On Mars there is a labyrinth of canyons called Noctis Labyrinthus, the maze of the night. Somnium's last rover borrows its name, and its job: go where the ground stops being kind.</p>
+  </div>
+  <div class="ndraw rv">
+    <svg viewBox="0 0 1000 360" role="img" aria-labelledby="nT" class="dw">
+      <title id="nT">Concept sketch of Noctis: a rocker-bogie rover with six wheels, a body on top and a camera mast, crossing uneven ground</title>
+      <path class="gnd" fill="none" d="M0 320 C80 318 160 316 260 316 S420 300 470 304 S530 316 560 316 S700 322 745 316 S900 300 1000 310"/>
+      <rect class="ln" x="330" y="112" width="340" height="72" rx="6"/>
+      <line class="lt" x1="350" y1="128" x2="650" y2="128" opacity=".4"/>
+      <rect class="ln" x="610" y="40" width="10" height="72"/><rect class="ln" x="590" y="16" width="52" height="26" rx="3"/><circle class="ln" cx="636" cy="29" r="7"/>
+      <line class="lt" x1="480" y1="184" x2="480" y2="200"/>
+      <path class="ln" style="fill:none" d="M480 205 L300 276 M480 205 L670 236 M670 236 L560 276 M670 236 L780 276"/>
+      <circle class="ln" cx="480" cy="205" r="8"/><circle class="ln" cx="670" cy="236" r="6"/>
+      <circle class="ln" cx="300" cy="276" r="40"/><circle class="lt" cx="300" cy="276" r="12"/>
+      <circle class="ln" cx="560" cy="276" r="40"/><circle class="lt" cx="560" cy="276" r="12"/>
+      <circle class="ln" cx="780" cy="276" r="40"/><circle class="lt" cx="780" cy="276" r="12"/>
+      <path class="dm" d="M276 244 L236 262 H196"/><text x="192" y="266" text-anchor="end">STEERED CORNER</text>
+      <path class="dm" d="M471 203 H360"/><text x="356" y="207" text-anchor="end">ROCKER PIVOT</text>
+      <path class="dm" d="M676 232 L730 206 H800"/><text x="804" y="210">BOGIE</text>
+      <path class="dm" d="M643 29 H720"/><text x="724" y="33">CAMERA MAST</text>
+      <text x="40" y="40">CONCEPT SKETCH · NOT TO SCALE</text>
+    </svg>
+  </div>
+  <section class="band" style="border-top:0"><div class="wrap two">
+    <div class="rv">
+      <div class="kick">What it's meant to do</div>
+      <h2>A rover for the desert, built by one person</h2>
+      <p class="lede" style="margin-top:22px">Noctis is the big one: a rocker-bogie rover with steered corners, headed for a run at Joshua Tree, the closest thing to Levania within driving distance. It's a solo build. The prototype body is printed, the wheels are done and the motor and wiring list is complete. What's left is funding, and choosing a body material, because PETG gets heavy at this size.</p>
+    </div>
+    <ul class="wishes rv from-r">
+      <li><div><b>Climb what's in the way</b><span>Rocker-bogie suspension keeps every wheel on the ground over rocks and ruts, like the rovers on Mars.</span></div></li>
+      <li><div><b>Turn where it stands</b><span>Steered corners, the idea BB-2 tested first, so it can thread between rocks.</span></div></li>
+      <li><div><b>Read the desert</b><span>Temperature, humidity, pressure and signal strength along the route, tested first on a stationary weather station.</span></div></li>
+      <li><div><b>Come back with the story</b><span>A camera mast to see over the terrain and record the run.</span></div></li>
+    </ul>
+  </div></section>
+</article>
+
+<style>
+.fleet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);margin-top:28px}
 .fleet>*{padding:20px 0;border-top:1px solid #fff;color:#fff;text-decoration:none}
 .fleet a:hover b{text-decoration:underline;text-underline-offset:4px}
 .fleet b{display:block;font:600 19px "Barlow Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .fleet i{display:block;font-style:normal;font:500 11px "Barlow Semi Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:4px 0 8px}
 .fleet span{color:var(--mute);font-size:15px}
+.fleet .ghost{border-top-style:dashed;border-top-color:#55555b}
 footer{color:var(--dim);font:500 12px "Barlow Semi Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:28px max(5vw,16px);border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-@media(max-width:760px){.fleet{grid-template-columns:1fr}}
+@media(max-width:900px){.fleet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:520px){.fleet{grid-template-columns:1fr}}
 </style>
 <section class="band" id="about"><div class="wrap">
-  <div class="kick">About</div>
-  <h2>Somnium, by Josh Leyva</h2>
-  <p class="lede" style="margin-top:18px">Somnium is the home for my rover projects. I'm a mechanical engineering student at Cal State Fullerton. I design and print my own rovers in white PETG using Fusion and CadQuery, and I solder, crimp and wire them myself. Long term, I want to work on vehicle engineering for planetary rovers.</p>
-  <div class="fleet">
-    <a href="#bozobot"><b>BB-S</b><i>Rover 01 · Complete</i><span>Small skid-steer rover with a 45° camera wedge and a Pi 4B inside.</span></a>
-    <a href="#night-skye"><b>Night Skye</b><i>Rover 02 · In progress</i><span>Skid steer, pan-tilt camera, one night outside.</span></a>
-    <div><b>Noctis</b><i>Rover 03 · Planned</i><span>A larger rocker-bogie rover, planned for a run at Joshua Tree.</span></div>
+  <div class="rv">
+    <div class="kick">About</div>
+    <h2>Somnium, by Josh Leyva</h2>
+    <p class="lede" style="margin-top:18px">I'm a mechanical engineering student at Cal State Fullerton. I design and print my own rovers in white PETG using Fusion and CadQuery, and I solder, crimp and wire them myself. Long term, I want to work on vehicle engineering for planetary rovers.</p>
+  </div>
+  <div class="fleet rv">
+    <a href="#bb-s"><b>BB-S</b><i>Rover 01 · Complete</i><span>Bozobot Slim. Drive, see, think.</span></a>
+    <a href="#bb-2"><b>BB-2</b><i>Rover 02 · In progress</i><span>Night Skye. One night outside.</span></a>
+    <div class="ghost"><b>Rover 03</b><i>Not yet named</i><span>Still a dream.</span></div>
+    <a href="#noctis"><b>Noctis</b><i>The legend</i><span>Rocker-bogie, Joshua Tree.</span></a>
   </div>
 </div></section>
-<footer><div class="wrap"><span>Somnium · Rovers by Josh Leyva</span><span>Updated Dec 5, 2026</span></div></footer>
+<footer><div class="wrap"><span>Somnium · Rovers by Josh Leyva</span><span>Updated Dec 6, 2026</span></div></footer>
 
 <script>
 {
-  const views=['bozobot','night-skye'];let cur='';
-  const show=()=>{const h=location.hash.slice(1);
-    if(!views.includes(h)&&cur)return;
-    const v=views.includes(h)?h:'night-skye';
-    if(v===cur)return;cur=v;
-    views.forEach(n=>{document.getElementById('v-'+n).hidden=n!==v});
-    document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-    document.title=(v==='bozobot'?'BB-S':'Night Skye')+' · Somnium';
-    if(views.includes(h))window.scrollTo(0,0);};
-  show();addEventListener('hashchange',show);
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // stars
+  const cv=document.getElementById('stars'),cx=cv.getContext('2d');let st=[],W=0,H=0;
+  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+    let s=11;const rn=()=>{s=(s*16807)%2147483647;return s/2147483647};st=[];for(let i=0;i<Math.round(W*H/2600);i++)st.push({x:rn()*W,y:rn()*H,r:rn()<.08?1.3:rn()*.8+.25,a:.25+rn()*.65,p:rn()*6.28,z:rn()})};
+  const drawStars=t=>{cx.clearRect(0,0,W,H);const sy=scrollY;for(const p of st){const tw=rm?1:.65+.35*Math.sin(t/900+p.p);cx.globalAlpha=p.a*tw;cx.fillStyle='#fff';cx.beginPath();cx.arc(p.x,(p.y-sy*p.z*.25+H*4)%H,p.r,0,6.283);cx.fill()}};
+  size();addEventListener('resize',size);
+  let raf;const loop=t=>{drawStars(t);if(!rm)raf=requestAnimationFrame(loop)};loop(0);
+
+  // parallax + progress
+  const moon=document.getElementById('moon'),earth=document.getElementById('earth'),dq=document.getElementById('dq'),prog=document.getElementById('prog');
+  const onScroll=()=>{const y=scrollY,h=innerHeight;
+    if(!rm){moon.style.transform=`translateY(${-y*.35}px) rotate(${y*.01}deg)`;earth.style.transform=`translateY(${y*.15}px)`;
+      dq.style.opacity=Math.max(0,1-y/(h*.7));dq.style.transform=`translateY(${y*.25}px)`;}
+    document.querySelector('.topbar').classList.toggle('solid',y>40);const max=document.documentElement.scrollHeight-h;prog.style.width=(max>0?y/max*100:0)+'%';
+    if(rm)drawStars(0)};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   const k=1.5;
   // Night Skye side-view tires: Ø85.1 hybrid, 13 lugs 2.55 tall, 40 bore, 6 M3 on R25
@@ -501,21 +615,41 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   let vs='';for(let i=0;i<5;i++){const cx=258.4+i*29.9;vs+=`<rect class="lt" x="${(cx-5.2).toFixed(1)}" y="210" width="10.4" height="41.6" rx="5"/>`}
   document.getElementById('vents').innerHTML=vs;
 
-  // power budget (Wh), scaled to the 67 Wh pack
+
+  // prepare drawings to draw themselves
+  document.querySelectorAll('svg.dw').forEach(svg=>{
+    if(rm)return;
+    svg.querySelectorAll('.ln,.lt').forEach(el=>{try{const L=el.getTotalLength();if(!L||!isFinite(L))return;el.style.strokeDasharray=L;el.style.strokeDashoffset=L;el.classList.add('anim')}catch(e){}});
+    svg.classList.add('pre')});
+
+  // power budget
   const max=67,P=[
     {n:'Winter night, idle (~14 h)',v:16,t:'15–17 Wh'},
     {n:'Night with camera streaming',v:25,t:'~25 Wh'},
     {n:'30 min driving on grass',v:12.5,t:'10–15 Wh'},
     {n:'Solar refill per winter day (full design)',v:30,t:'~30 Wh',c:'sun'},
     {n:'Usable battery, 3S2P',v:53,t:'~53 Wh',c:'cap'}];
-  document.getElementById('bars').innerHTML=P.map(p=>`<div class="bar ${p.c||''}"><div class="l"><span>${p.n}</span><b>${p.t}</b></div><div class="track"><div class="fill" style="width:${(p.v/max*100).toFixed(1)}%"></div></div></div>`).join('');
-
+  document.getElementById('bars').innerHTML=P.map(p=>`<div class="bar ${p.c||''}"><div class="l"><span>${p.n}</span><b>${p.t}</b></div><div class="track"><div class="fill" data-w="${(p.v/max*100).toFixed(1)}"></div></div></div>`).join('');
   const have=['1 Pololu 25D motor','1 Pololu 1081 hub','2 MG90S servos','2 6704ZZ bearings','ESP32 on perfboard','3 Samsung 25R cells'];
   const need=['3 Pololu 25D motors','3 Pololu 1081 hubs','3 Samsung 25R cells','3S BMS','4 DRV8871 drivers','Voltaic V25','Pi Zero W','Pi camera module','Pi Zero camera cable','5 V 3 A buck','6 V servo buck','8 × 5 mm LEDs','M3 screws','Main switch','Inline fuse'];
   document.getElementById('have').innerHTML=have.map(x=>`<li>${x}</li>`).join('');
   document.getElementById('need').innerHTML=need.map(x=>`<li>${x}</li>`).join('');
   document.getElementById('hn').textContent=have.length+' items';
   document.getElementById('nn').textContent=need.length+' items';
+
+  // reveal on scroll
+  const show=el=>{el.classList.add('in');
+    el.querySelectorAll('svg.dw.pre').forEach(s=>{s.classList.remove('pre');s.querySelectorAll('.anim').forEach(a=>a.style.strokeDashoffset=0)});
+    if(el.id==='bars'||el.querySelector('#bars'))document.querySelectorAll('#bars .fill').forEach(f=>f.style.width=f.dataset.w+'%')};
+  const targets=document.querySelectorAll('.rv,.stats');
+  if(rm||!('IntersectionObserver' in window)){targets.forEach(show)}
+  else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});targets.forEach(t=>io.observe(t))}
+
+  // nav highlight
+  const secs=['bb-s','bb-2','noctis'].map(id=>document.getElementById(id)),links=document.querySelectorAll('.jump a');
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>so.observe(s));
+  window.__ok=true;
 }
 </script>
 </body>
